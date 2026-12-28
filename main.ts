@@ -8,9 +8,14 @@
 // no randomness, no clock: the same input always yields the same answer.
 import { readdirSync, readFileSync, writeFileSync } from "node:fs";
 
-const inputName = readdirSync("/input").find((name) => name.endsWith(".in"));
+const inputDir = process.env.MAKEFUN_INPUT_DIR || "/input";
+const outputDir = process.env.MAKEFUN_OUTPUT_DIR || "/output";
+let inputName = "";
+for (const name of readdirSync(inputDir)) {
+  if (name.endsWith(".in")) inputName = name;
+}
 if (!inputName) throw new Error("no input file");
-const lines = readFileSync("/input/" + inputName, "utf8").trim().split("\n");
+const lines = readFileSync(inputDir + "/" + inputName, "utf8").trim().split("\n");
 const count = Number(lines[0]);
 const answers: string[] = [];
 
@@ -42,4 +47,4 @@ for (let i = 1; i <= count; i++) {
   answers.push(String(bid));
 }
 
-writeFileSync("/output/" + inputName.replace(/\.in$/, ".out"), answers.join("\n") + "\n");
+writeFileSync(outputDir + "/" + inputName.replace(/\.in$/, ".out"), answers.join("\n") + "\n");
